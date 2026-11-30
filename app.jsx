@@ -672,7 +672,7 @@ function BookSheet({ books, currentId, onPick, onAdd, onRename, onSetUrl, onRemo
   }
 
   return (
-    <div className="kb-sheet-backdrop" {...backdrop(onClose)}>
+    <div className="kb-sheet-backdrop">
       <div className="kb-sheet" onClick={(ev) => ev.stopPropagation()}>
         <div className="kb-sheet-head">
           <span className="kb-sheet-title">家計簿</span>
@@ -3851,7 +3851,7 @@ function KakeiboApp() {
 
         {/* カテゴリ管理シート */}
         {manageOpen && (
-          <div className="kb-sheet-backdrop" {...backdrop(() => { setManageOpen(false); setCatFormOpen(false); })}>
+          <div className="kb-sheet-backdrop">
             <div className="kb-sheet" onClick={(ev) => ev.stopPropagation()}>
               <div className="kb-sheet-head">
                 <span className="kb-sheet-title">カテゴリの編集</span>
@@ -4090,7 +4090,7 @@ function KakeiboApp() {
 
         {/* 予算の入力シート */}
         {bgTarget && (
-          <div className="kb-sheet-backdrop" {...backdrop(() => setBgTarget(null))}>
+          <div className="kb-sheet-backdrop">
             <div className="kb-sheet" onClick={(ev) => ev.stopPropagation()}>
               <div className="kb-sheet-head">
                 <span className="kb-sheet-title">
