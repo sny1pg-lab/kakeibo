@@ -1970,6 +1970,10 @@ function KakeiboApp() {
   }
   function submitCat() {
     const name = fName.trim();
+    const tags = fTags.map((t) => t.trim());
+    if (tags.some((t) => !t || t.includes(",")) || new Set(tags).size !== tags.length) {
+      setFError("内訳名は空欄・重複・半角カンマを含めずに入力してください"); return;
+    }
     // 金額を入れてもらうのは、予算タブを使っていない家計簿の、予算を置くグループだけ
     const needAmount = !budgetPlan.live && kindOf(fGroup) !== KIND_NONE;
     const amount = needAmount ? Number(fAmount) : 0;
@@ -1990,7 +1994,7 @@ function KakeiboApp() {
         id: KakeiboAPI.newId("c_"), name, group: fGroup,
         monthlyBudget: kindOf(fGroup) === KIND_YEAR ? 0 : amount,
         annualBudget: kindOf(fGroup) === KIND_YEAR ? amount : 0,
-        tags: [...fTags], note: fNote.trim(),
+        tags, note: fNote.trim(),
       };
       setCategories((p) => [...p, created]);
       saveCategory(created);
@@ -2001,7 +2005,7 @@ function KakeiboApp() {
         ...base, name, group: fGroup,
         monthlyBudget: kindOf(fGroup) === KIND_YEAR ? 0 : amount,
         annualBudget: kindOf(fGroup) === KIND_YEAR ? amount : 0,
-        tags: [...fTags], note: fNote.trim(),
+        tags, note: fNote.trim(),
       };
       setCategories((p) => p.map((c) => (c.id === catEditId ? updated : c)));
       saveCategory(updated);
@@ -3881,12 +3885,13 @@ function KakeiboApp() {
                   <div className="kb-field">
                     <label className="kb-label">内訳（記録時の選択肢になります）</label>
                     {fTags.length > 0 && (
-                      <div className="kb-chips">
-                        {fTags.map((t) => (
-                          <span className="kb-chip" key={t}>
-                            {t}
-                            <button onClick={() => setFTags((p) => p.filter((x) => x !== t))} aria-label={`${t}を削除`}><X size={11} /></button>
-                          </span>
+                      <div style={{ display: "grid", gap: 8, marginBottom: 10 }}>
+                        {fTags.map((t, i) => (
+                          <div className="kb-inline" key={i}>
+                            <input className="kb-input" aria-label={`内訳名 ${i + 1}`}
+                              value={t} onChange={(ev) => setFTags((p) => p.map((x, j) => j === i ? ev.target.value : x))} />
+                            <button className="kb-iconbtn" onClick={() => setFTags((p) => p.filter((_, j) => j !== i))} aria-label={`内訳 ${i + 1}を削除`}><X size={16} /></button>
+                          </div>
                         ))}
                       </div>
                     )}
@@ -3895,7 +3900,6 @@ function KakeiboApp() {
                         className="kb-input"
                         value={fTagInput}
                         onChange={(ev) => setFTagInput(ev.target.value)}
-                        onKeyDown={(ev) => { if (ev.key === "Enter") { ev.preventDefault(); addTag(); } }}
                         placeholder="内訳名を入力"
                       />
                       <button className="kb-btn ghost" style={{ width: "auto", padding: "0 16px" }} onClick={addTag}>追加</button>

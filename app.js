@@ -1476,6 +1476,11 @@
     }
     function submitCat() {
       const name = fName.trim();
+      const tags = fTags.map((t) => t.trim());
+      if (tags.some((t) => !t || t.includes(",")) || new Set(tags).size !== tags.length) {
+        setFError("\u5185\u8A33\u540D\u306F\u7A7A\u6B04\u30FB\u91CD\u8907\u30FB\u534A\u89D2\u30AB\u30F3\u30DE\u3092\u542B\u3081\u305A\u306B\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044");
+        return;
+      }
       const needAmount = !budgetPlan.live && kindOf(fGroup) !== KIND_NONE;
       const amount = needAmount ? Number(fAmount) : 0;
       if (!name) {
@@ -1499,7 +1504,7 @@
           group: fGroup,
           monthlyBudget: kindOf(fGroup) === KIND_YEAR ? 0 : amount,
           annualBudget: kindOf(fGroup) === KIND_YEAR ? amount : 0,
-          tags: [...fTags],
+          tags,
           note: fNote.trim()
         };
         setCategories((p) => [...p, created]);
@@ -1513,7 +1518,7 @@
           group: fGroup,
           monthlyBudget: kindOf(fGroup) === KIND_YEAR ? 0 : amount,
           annualBudget: kindOf(fGroup) === KIND_YEAR ? amount : 0,
-          tags: [...fTags],
+          tags,
           note: fNote.trim()
         };
         setCategories((p) => p.map((c) => c.id === catEditId ? updated : c));
@@ -2417,18 +2422,20 @@
     }) }, /* @__PURE__ */ React.createElement("div", { className: "kb-sheet", onClick: (ev) => ev.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "kb-sheet-head" }, /* @__PURE__ */ React.createElement("span", { className: "kb-sheet-title" }, "\u30AB\u30C6\u30B4\u30EA\u306E\u7DE8\u96C6"), /* @__PURE__ */ React.createElement("button", { className: "kb-close", onClick: () => {
       setManageOpen(false);
       setCatFormOpen(false);
-    }, "aria-label": "\u9589\u3058\u308B" }, /* @__PURE__ */ React.createElement(X, { size: 19 }))), catFormOpen ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, "\u30B0\u30EB\u30FC\u30D7"), /* @__PURE__ */ React.createElement("div", { className: "kb-seg" }, groupOrder.map((g) => /* @__PURE__ */ React.createElement("button", { key: g, className: fGroup === g ? "on" : "", onClick: () => pickGroup(g) }, g)))), /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, "\u30AB\u30C6\u30B4\u30EA\u540D"), /* @__PURE__ */ React.createElement("input", { className: "kb-input", value: fName, onChange: (ev) => setFName(ev.target.value), placeholder: "\u30AB\u30C6\u30B4\u30EA\u540D\u3092\u5165\u529B" })), kindOf(fGroup) === KIND_NONE ? /* @__PURE__ */ React.createElement("div", { className: "kb-note" }, "\u4E88\u7B97\u5916\u306E\u30B0\u30EB\u30FC\u30D7\u306A\u306E\u3067\u3001\u91D1\u984D\u306F\u7F6E\u304D\u307E\u305B\u3093\u3002") : budgetPlan.live ? /* @__PURE__ */ React.createElement("div", { className: "kb-note" }, "\u91D1\u984D\u306F\u4E88\u7B97\u30BF\u30D6\u3067\u8A2D\u5B9A\u3057\u307E\u3059\u3002") : /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, kindOf(fGroup) === KIND_YEAR ? "\u5E74\u9593\u4E88\u7B97\uFF08\u5186\uFF09" : "\u6708\u4E88\u7B97\uFF08\u5186\uFF09"), /* @__PURE__ */ React.createElement("input", { className: "kb-input", type: "number", inputMode: "numeric", value: fAmount, onChange: (ev) => setFAmount(ev.target.value), placeholder: kindOf(fGroup) === KIND_YEAR ? "100000" : "10000" })), /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, "\u5185\u8A33\uFF08\u8A18\u9332\u6642\u306E\u9078\u629E\u80A2\u306B\u306A\u308A\u307E\u3059\uFF09"), fTags.length > 0 && /* @__PURE__ */ React.createElement("div", { className: "kb-chips" }, fTags.map((t) => /* @__PURE__ */ React.createElement("span", { className: "kb-chip", key: t }, t, /* @__PURE__ */ React.createElement("button", { onClick: () => setFTags((p) => p.filter((x) => x !== t)), "aria-label": `${t}\u3092\u524A\u9664` }, /* @__PURE__ */ React.createElement(X, { size: 11 }))))), /* @__PURE__ */ React.createElement("div", { className: "kb-inline" }, /* @__PURE__ */ React.createElement(
+    }, "aria-label": "\u9589\u3058\u308B" }, /* @__PURE__ */ React.createElement(X, { size: 19 }))), catFormOpen ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, "\u30B0\u30EB\u30FC\u30D7"), /* @__PURE__ */ React.createElement("div", { className: "kb-seg" }, groupOrder.map((g) => /* @__PURE__ */ React.createElement("button", { key: g, className: fGroup === g ? "on" : "", onClick: () => pickGroup(g) }, g)))), /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, "\u30AB\u30C6\u30B4\u30EA\u540D"), /* @__PURE__ */ React.createElement("input", { className: "kb-input", value: fName, onChange: (ev) => setFName(ev.target.value), placeholder: "\u30AB\u30C6\u30B4\u30EA\u540D\u3092\u5165\u529B" })), kindOf(fGroup) === KIND_NONE ? /* @__PURE__ */ React.createElement("div", { className: "kb-note" }, "\u4E88\u7B97\u5916\u306E\u30B0\u30EB\u30FC\u30D7\u306A\u306E\u3067\u3001\u91D1\u984D\u306F\u7F6E\u304D\u307E\u305B\u3093\u3002") : budgetPlan.live ? /* @__PURE__ */ React.createElement("div", { className: "kb-note" }, "\u91D1\u984D\u306F\u4E88\u7B97\u30BF\u30D6\u3067\u8A2D\u5B9A\u3057\u307E\u3059\u3002") : /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, kindOf(fGroup) === KIND_YEAR ? "\u5E74\u9593\u4E88\u7B97\uFF08\u5186\uFF09" : "\u6708\u4E88\u7B97\uFF08\u5186\uFF09"), /* @__PURE__ */ React.createElement("input", { className: "kb-input", type: "number", inputMode: "numeric", value: fAmount, onChange: (ev) => setFAmount(ev.target.value), placeholder: kindOf(fGroup) === KIND_YEAR ? "100000" : "10000" })), /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, "\u5185\u8A33\uFF08\u8A18\u9332\u6642\u306E\u9078\u629E\u80A2\u306B\u306A\u308A\u307E\u3059\uFF09"), fTags.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 8, marginBottom: 10 } }, fTags.map((t, i) => /* @__PURE__ */ React.createElement("div", { className: "kb-inline", key: i }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        className: "kb-input",
+        "aria-label": `\u5185\u8A33\u540D ${i + 1}`,
+        value: t,
+        onChange: (ev) => setFTags((p) => p.map((x, j) => j === i ? ev.target.value : x))
+      }
+    ), /* @__PURE__ */ React.createElement("button", { className: "kb-iconbtn", onClick: () => setFTags((p) => p.filter((_, j) => j !== i)), "aria-label": `\u5185\u8A33 ${i + 1}\u3092\u524A\u9664` }, /* @__PURE__ */ React.createElement(X, { size: 16 }))))), /* @__PURE__ */ React.createElement("div", { className: "kb-inline" }, /* @__PURE__ */ React.createElement(
       "input",
       {
         className: "kb-input",
         value: fTagInput,
         onChange: (ev) => setFTagInput(ev.target.value),
-        onKeyDown: (ev) => {
-          if (ev.key === "Enter") {
-            ev.preventDefault();
-            addTag();
-          }
-        },
         placeholder: "\u5185\u8A33\u540D\u3092\u5165\u529B"
       }
     ), /* @__PURE__ */ React.createElement("button", { className: "kb-btn ghost", style: { width: "auto", padding: "0 16px" }, onClick: addTag }, "\u8FFD\u52A0"))), /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, "\u88DC\u8DB3\uFF08\u4EFB\u610F\u30FB\u4E00\u89A7\u306B\u8868\u793A\u3055\u308C\u307E\u3059\uFF09"), /* @__PURE__ */ React.createElement("input", { className: "kb-input", value: fNote, onChange: (ev) => setFNote(ev.target.value), placeholder: "2026/6\u301C\u958B\u59CB" })), uses.esettle && canSettleEntry && /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, "\u7CBE\u7B97\u306E\u5272\u5408\uFF08\uFF05\uFF09"), /* @__PURE__ */ React.createElement(
