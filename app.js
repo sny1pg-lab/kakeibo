@@ -641,12 +641,7 @@
     }
     return /* @__PURE__ */ React.createElement("div", { className: "kb-setup" }, /* @__PURE__ */ React.createElement("h1", null, "\u5BB6\u8A08\u7C3F\u306E\u8A2D\u5B9A"), /* @__PURE__ */ React.createElement("p", null, "\u5BB6\u8A08\u7C3F\u306E\u540D\u524D\u3068\u3001\u30C7\u30FC\u30BF\u306E\u4FDD\u5B58\u5148\u306B\u306A\u308BApps Script\u306E\u30A6\u30A7\u30D6\u30A2\u30D7\u30EA\u306EURL\u3092\u5165\u308C\u3066\u304F\u3060\u3055\u3044\u3002\u3053\u306E\u7AEF\u672B\u306B\u8A18\u61B6\u3055\u308C\u3001\u6B21\u56DE\u304B\u3089\u306F\u805E\u304D\u307E\u305B\u3093\u3002\u3042\u3068\u304B\u3089\u5897\u3084\u305B\u307E\u3059\u3002"), /* @__PURE__ */ React.createElement("input", { value: name, onChange: (e) => setName(e.target.value), placeholder: "\u5BB6\u8A08\u7C3F\u306E\u540D\u524D" }), /* @__PURE__ */ React.createElement("input", { value: url, onChange: (e) => setUrl(e.target.value), placeholder: "https://script.google.com/macros/s/..../exec", spellCheck: false }), err && /* @__PURE__ */ React.createElement("div", { className: "kb-err" }, err), /* @__PURE__ */ React.createElement("button", { onClick: submit }, "\u4FDD\u5B58\u3057\u3066\u958B\u304F"));
   }
-  function Balance({ data }) {
-    const { plannedIncome, plannedExpense, income, expense } = data;
-    const balance = income - expense;
-    return /* @__PURE__ */ React.createElement("div", { className: "kb-total-card", style: { marginBottom: 12 } }, /* @__PURE__ */ React.createElement("table", { "aria-label": "\u53CE\u652F", style: { width: "100%", textAlign: "right", fontSize: 14, fontVariantNumeric: "tabular-nums" } }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", { className: "kb-total-label" }, /* @__PURE__ */ React.createElement("th", null), /* @__PURE__ */ React.createElement("th", null, "\u4E88\u7B97"), /* @__PURE__ */ React.createElement("th", null, "\u5B9F\u7E3E"))), /* @__PURE__ */ React.createElement("tbody", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { style: { textAlign: "left" } }, "\u53CE\u5165"), /* @__PURE__ */ React.createElement("td", null, yen(plannedIncome)), /* @__PURE__ */ React.createElement("td", null, yen(income))), /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { style: { textAlign: "left" } }, "\u652F\u51FA"), /* @__PURE__ */ React.createElement("td", null, yen(plannedExpense)), /* @__PURE__ */ React.createElement("td", null, yen(expense))), /* @__PURE__ */ React.createElement("tr", { style: { fontWeight: 700 } }, /* @__PURE__ */ React.createElement("th", { style: { textAlign: "left", paddingTop: 8 } }, "\u53CE\u652F"), /* @__PURE__ */ React.createElement("td", null, yen(plannedIncome - plannedExpense)), /* @__PURE__ */ React.createElement("td", { style: { color: balance < 0 ? "var(--red)" : "var(--accent)" } }, yen(balance))))));
-  }
-  function BudgetTab({ year, balance, plan, cats, groupDefs, named, onEdit }) {
+  function BudgetTab({ year, plan, cats, groupDefs, named, onEdit }) {
     const inGroup = (name) => cats.filter((c) => c.group === name);
     const groupsOf = (kind) => groupDefs.filter((g) => g.kind === kind);
     const catsOf = (kind) => groupsOf(kind).flatMap((g) => inGroup(g.name));
@@ -670,7 +665,7 @@
         }
       ))));
     }));
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, balance && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "kb-section-label" }, "\u5E74\u9593\u53CE\u652F"), /* @__PURE__ */ React.createElement(Balance, { data: balance })), /* @__PURE__ */ React.createElement("div", { className: "kb-section-label" }, "\u53CE\u5165\uFF08\u6708\uFF09"), /* @__PURE__ */ React.createElement("div", { className: "kb-card" }, /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "kb-section-label" }, "\u53CE\u5165\uFF08\u6708\uFF09"), /* @__PURE__ */ React.createElement("div", { className: "kb-card" }, /* @__PURE__ */ React.createElement(
       Row,
       {
         label: "\u6BCE\u6708\u306E\u53CE\u5165",
@@ -2013,21 +2008,7 @@
         budget: rows.reduce((a, r) => a + r.budget, 0)
       };
     }).filter((g) => g.count > 0);
-    function balanceFor(month) {
-      const period = month === null ? "annual" : "monthly";
-      const totals = {
-        plannedIncome: budgetPlan.income[period],
-        plannedExpense: budgetCats.reduce((sum, c) => sum + budgetOf(c)[period], 0),
-        income: 0,
-        expense: 0
-      };
-      for (const entry of yearEntries) {
-        if (month !== null && monthIdxOf(entry.date) !== month) continue;
-        totals[isIncome(entry) ? "income" : "expense"] += Math.abs(Number(entry.amount) || 0);
-      }
-      return totals;
-    }
-    const anaIncome = separateIncome && tab === "analysis" ? balanceFor(anaScope === "year" ? null : anaMonth).income : 0;
+    const anaIncome = separateIncome && tab === "analysis" ? (entriesByCat[incomeCat.id] || []).reduce((sum, entry) => anaScope === "year" || monthIdxOf(entry.date) === anaMonth ? sum + Math.abs(Number(entry.amount) || 0) : sum, 0) : 0;
     const dCats = useMemo(() => {
       if (!detail) return [];
       if (detail.type === "category") return recordCats.filter((c) => c.id === detail.key);
@@ -2165,7 +2146,6 @@
       {
         year,
         plan: budgetPlan,
-        balance: separateIncome ? balanceFor(null) : null,
         cats: budgetCats,
         groupDefs,
         named: groupDefs !== LEGACY_GROUPS,
