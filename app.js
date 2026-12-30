@@ -707,6 +707,7 @@
     ))), /* @__PURE__ */ React.createElement("div", { className: "kb-note" }, "\u4E88\u7B97\u3092\u7F6E\u304B\u306A\u3044\u30AB\u30C6\u30B4\u30EA\u3067\u3059\u3002\u4F7F\u3063\u305F\u984D\u306F\u5B9F\u7E3E\u30BF\u30D6\u3067\u898B\u3089\u308C\u307E\u3059\u3002")), /* @__PURE__ */ React.createElement("div", { className: "kb-note" }, year, "\u5E74\u306E\u4E88\u7B97\u3067\u3059\u3002\u5909\u66F4\u3057\u305F\u9805\u76EE\u306F\u7FCC\u5E74\u4EE5\u964D\u306B\u3082\u53CD\u6620\u3055\u308C\u307E\u3059\u3002\u524D\u5E74\u4EE5\u524D\u306E\u4E88\u7B97\u306F\u5909\u308F\u308A\u307E\u305B\u3093\u3002 \u30AA\u30EC\u30F3\u30B8\u306E\u91D1\u984D\u306F\u8A08\u7B97\u3067\u51FA\u305F\u3082\u306E\u306A\u306E\u3067\u3001\u76F4\u63A5\u306F\u5909\u3048\u3089\u308C\u307E\u305B\u3093\u3002"));
   }
   function KakeiboApp() {
+    var _a;
     const now = /* @__PURE__ */ new Date();
     const realYear = now.getFullYear();
     const realMonthIdx = now.getMonth();
@@ -998,7 +999,7 @@
       const extra = [];
       if (!budgets.some((b) => b.year === year)) {
         const seed = (target, kind, monthly, annual) => {
-          var _a, _b;
+          var _a2, _b;
           if (target === t.target) return;
           extra.push({
             id: KakeiboAPI.newId("b_"),
@@ -1006,7 +1007,7 @@
             target,
             monthly: kind === "annual" ? 0 : monthly,
             annual: kind === "annual" ? annual : 0,
-            method: target === INCOME_TARGET ? budgetPlan.income.method : ((_a = budgetPlan.per[target]) == null ? void 0 : _a.method) || "",
+            method: target === INCOME_TARGET ? budgetPlan.income.method : ((_a2 = budgetPlan.per[target]) == null ? void 0 : _a2.method) || "",
             memo: target === INCOME_TARGET ? budgetPlan.income.memo : ((_b = budgetPlan.per[target]) == null ? void 0 : _b.memo) || ""
           });
         };
@@ -1619,7 +1620,7 @@
       setTkFormOpen(true);
     }
     function openTkEdit(t) {
-      var _a;
+      var _a2;
       setTkEditId(t.id);
       setTkDate(t.date || "");
       setTkMemo(t.memo || "");
@@ -1627,7 +1628,7 @@
       setTkParty(t.party || parties[0]);
       setTkConfirmDel(false);
       setTkMethod(t.method || methods[0]);
-      setTkAmount(t.formula || String((_a = t.amount) != null ? _a : ""));
+      setTkAmount(t.formula || String((_a2 = t.amount) != null ? _a2 : ""));
       setTkPending(!!t.pending);
       setTkError("");
       setTkFormOpen(true);
@@ -1701,13 +1702,13 @@
       setTrFormOpen(true);
     }
     function openTrEdit(t) {
-      var _a;
+      var _a2;
       setTrEditId(t.id);
       setTrDate(t.date || todayInYear());
       setTrFrom(t.from || methodAt(0));
       setTrTo(t.to || methodAt(6));
       setTrConfirmDel(false);
-      setTrAmount(String((_a = t.amount) != null ? _a : ""));
+      setTrAmount(String((_a2 = t.amount) != null ? _a2 : ""));
       setTrMemo(t.memo || "");
       setTrPending(!!t.pending);
       setTrError("");
@@ -2010,6 +2011,9 @@
     }).filter((g) => g.count > 0);
     const anaIncome = separateIncome && tab === "analysis" ? (entriesByCat[incomeCat.id] || []).reduce((sum, entry) => anaScope === "year" || monthIdxOf(entry.date) === anaMonth ? sum + Math.abs(Number(entry.amount) || 0) : sum, 0) : 0;
     const anaNet = anaTotal.spent - anaIncome;
+    const incomeAfter = anaGroups.find((g) => g.group === "\u81EA\u7531\u8CBB") || anaGroups.find((g) => kindOf(g.group) === KIND_REST);
+    const actualIncomeLabel = "\u81E8\u6642\u53CE\u5165";
+    const incomeCard = separateIncome && tab === "analysis" && /* @__PURE__ */ React.createElement("div", { className: "kb-card", style: { marginTop: 12 } }, /* @__PURE__ */ React.createElement("button", { className: "kb-row", onClick: () => openDetail("category", incomeCat.id) }, /* @__PURE__ */ React.createElement("div", { className: "kb-dot", style: { background: "var(--accent)" } }, "\u81E8"), /* @__PURE__ */ React.createElement("div", { className: "kb-rowmain" }, /* @__PURE__ */ React.createElement("div", { className: "kb-rowtitle" }, actualIncomeLabel), anaScope === "year" && /* @__PURE__ */ React.createElement("div", { className: "kb-rowsub" }, "\u6708\u5E73\u5747 ", yen(perMonth(anaIncome)))), /* @__PURE__ */ React.createElement("div", { className: "kb-ana-vals" }, /* @__PURE__ */ React.createElement("div", { className: "kb-ana-spent" }, yen(anaIncome))), /* @__PURE__ */ React.createElement(ChevronRight, { size: 17, className: "kb-chev" })));
     const dCats = useMemo(() => {
       if (!detail) return [];
       if (detail.type === "category") return recordCats.filter((c) => c.id === detail.key);
@@ -2251,7 +2255,7 @@
       const over = showBudget && spent2 > budget;
       const pct = budget > 0 ? Math.min(spent2 / budget * 100, 100) : spent2 > 0 ? 100 : 0;
       return /* @__PURE__ */ React.createElement("button", { className: "kb-row", key: cat.id, onClick: () => openDetail("category", cat.id) }, /* @__PURE__ */ React.createElement("div", { className: "kb-dot", style: { background: color } }, cat.name.slice(0, 1)), /* @__PURE__ */ React.createElement("div", { className: "kb-rowmain" }, /* @__PURE__ */ React.createElement("div", { className: "kb-rowtitle" }, cat.name, cat.note && /* @__PURE__ */ React.createElement("span", { className: "kb-titlenote" }, cat.note)), showBudget && /* @__PURE__ */ React.createElement("div", { className: "kb-bar thin" }, /* @__PURE__ */ React.createElement("span", { style: { width: `${pct}%`, background: over ? "var(--red)" : color } })), anaScope === "year" && /* @__PURE__ */ React.createElement("div", { className: "kb-rowsub" }, "\u6708\u5E73\u5747 ", yen(perMonth(spent2)))), /* @__PURE__ */ React.createElement("div", { className: "kb-ana-vals" }, /* @__PURE__ */ React.createElement("div", { className: "kb-ana-spent", style: { color: over ? "var(--red)" : "var(--ink)" } }, yen(spent2)), showBudget && /* @__PURE__ */ React.createElement("div", { className: "kb-ana-rest" }, over ? "\u8D85\u904E" : "\u6B8B", " ", yen(Math.abs(budget - spent2)))), /* @__PURE__ */ React.createElement(ChevronRight, { size: 17, className: "kb-chev" }));
-    })))), separateIncome && /* @__PURE__ */ React.createElement("div", { className: "kb-card", style: { marginTop: 12 } }, /* @__PURE__ */ React.createElement("button", { className: "kb-row", onClick: () => openDetail("category", incomeCat.id) }, /* @__PURE__ */ React.createElement("div", { className: "kb-dot", style: { background: "var(--accent)" } }, "\u5165"), /* @__PURE__ */ React.createElement("div", { className: "kb-rowmain" }, /* @__PURE__ */ React.createElement("div", { className: "kb-rowtitle" }, "\u53CE\u5165"), anaScope === "year" && /* @__PURE__ */ React.createElement("div", { className: "kb-rowsub" }, "\u6708\u5E73\u5747 ", yen(perMonth(anaIncome)))), /* @__PURE__ */ React.createElement("div", { className: "kb-ana-vals" }, /* @__PURE__ */ React.createElement("div", { className: "kb-ana-spent" }, yen(anaIncome))), /* @__PURE__ */ React.createElement(ChevronRight, { size: 17, className: "kb-chev" })))) : tab === "esettle" ? /* @__PURE__ */ React.createElement(React.Fragment, null, settleTags.length > 1 && /* @__PURE__ */ React.createElement("div", { className: "kb-chips", style: { marginBottom: 10 } }, /* @__PURE__ */ React.createElement(
+    })), (incomeAfter == null ? void 0 : incomeAfter.group) === group && incomeCard)), !incomeAfter && incomeCard) : tab === "esettle" ? /* @__PURE__ */ React.createElement(React.Fragment, null, settleTags.length > 1 && /* @__PURE__ */ React.createElement("div", { className: "kb-chips", style: { marginBottom: 10 } }, /* @__PURE__ */ React.createElement(
       "button",
       {
         className: `kb-tagchip ${stTagNow === null ? "on" : ""}`,
@@ -2333,7 +2337,7 @@
       return /* @__PURE__ */ React.createElement(React.Fragment, { key: gp.name || "_" }, gp.name && /* @__PURE__ */ React.createElement("div", { className: "kb-section-label sub" }, gp.name), /* @__PURE__ */ React.createElement("div", { className: "kb-card" }, list.map((r) => summaryOf(r.name)).map((p) => /* @__PURE__ */ React.createElement("button", { className: "kb-row", key: p.party, onClick: () => openDetail("party", p.party) }, /* @__PURE__ */ React.createElement("div", { className: "kb-rowmain" }, /* @__PURE__ */ React.createElement("div", { className: "kb-partytop" }, /* @__PURE__ */ React.createElement("span", { className: "kb-rowtitle" }, p.party), /* @__PURE__ */ React.createElement("span", { className: "kb-partyamt", style: {
         color: linkedParty(p.party) ? p.count > 0 ? "var(--ink)" : "var(--sub)" : p.unsettled > 0 ? "var(--red)" : "var(--sub)"
       } }, yen(linkedParty(p.party) ? p.unsettled + p.settled : p.unsettled))), /* @__PURE__ */ React.createElement("div", { className: "kb-stackbar" }, /* @__PURE__ */ React.createElement("span", { className: "all", style: { width: `${(p.unsettled + p.settled) / maxParty * 100}%` } }), !linkedParty(p.party) && /* @__PURE__ */ React.createElement("span", { className: "un", style: { width: `${p.unsettled / maxParty * 100}%` } })), /* @__PURE__ */ React.createElement("div", { className: "kb-rowsub" }, linkedParty(p.party) ? `${p.count}\u4EF6\u30FB\u304A\u3046\u3061\u3078\u9023\u52D5` : `${p.items.filter((t) => !t.settled).length}\u4EF6\u672A\u7533\u8ACB${p.settled > 0 ? `\u30FB\u7533\u8ACB\u6E08\u307F ${yen(p.settled)}` : ""}`)), /* @__PURE__ */ React.createElement(ChevronRight, { size: 17, className: "kb-chev" })))));
-    })))))), tab === "settle" && !tkFormOpen && !detail && /* @__PURE__ */ React.createElement("button", { className: "kb-fab", onClick: openTkNew, "aria-label": "\u7ACB\u66FF\u3092\u8A18\u9332" }, /* @__PURE__ */ React.createElement(Plus, { size: 26 })), detail && /* @__PURE__ */ React.createElement("div", { className: "kb-sheet-backdrop", ...backdrop(closeDetail) }, /* @__PURE__ */ React.createElement("div", { className: "kb-sheet", ref: detailSheetRef, onClick: (ev) => ev.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "kb-sheet-head" }, /* @__PURE__ */ React.createElement("span", { className: "kb-sheet-title" }, detail.type === "party" ? `\u7ACB\u66FF\u30FB${detail.key}${tkMonth === null ? "" : ` ${MONTH_LABELS[tkMonth]}`}` : `${detail.type === "group" ? detail.key : dCats[0] ? dCats[0].name : ""}${dTag ? `\u30FB${dTag}` : ""}`, detail.type !== "party" && /* @__PURE__ */ React.createElement("span", { className: "kb-sheet-period" }, anaScope === "month" ? ` ${MONTH_LABELS[anaMonth]}` : dMonth !== null ? ` ${MONTH_LABELS[dMonth]}` : " \u5E74\u9593")), /* @__PURE__ */ React.createElement("button", { className: "kb-close", onClick: closeDetail, "aria-label": "\u9589\u3058\u308B" }, /* @__PURE__ */ React.createElement(X, { size: 19 }))), detail.type === "party" ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "kb-detail-total" }, /* @__PURE__ */ React.createElement("span", null, linkedParty(detail.key) ? `\u5408\u8A08 ${yen(dPartyItems.reduce((a, t) => a + t.amount, 0))}` : `\u672A\u7533\u8ACB ${yen(dPartyItems.filter((t) => !t.settled).reduce((a, t) => a + t.amount, 0))}`), /* @__PURE__ */ React.createElement("div", { className: "kb-sortwrap" }, /* @__PURE__ */ React.createElement("span", { className: "kb-detail-count" }, dPartyItems.length, "\u4EF6"), /* @__PURE__ */ React.createElement(SortButton, { asc: sortAsc, onToggle: () => setSortAsc((v) => !v) }))), /* @__PURE__ */ React.createElement("div", { className: "kb-card", style: { background: "#FAFAFB" } }, dPartyItems.map((t) => {
+    })))))), tab === "settle" && !tkFormOpen && !detail && /* @__PURE__ */ React.createElement("button", { className: "kb-fab", onClick: openTkNew, "aria-label": "\u7ACB\u66FF\u3092\u8A18\u9332" }, /* @__PURE__ */ React.createElement(Plus, { size: 26 })), detail && /* @__PURE__ */ React.createElement("div", { className: "kb-sheet-backdrop", ...backdrop(closeDetail) }, /* @__PURE__ */ React.createElement("div", { className: "kb-sheet", ref: detailSheetRef, onClick: (ev) => ev.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "kb-sheet-head" }, /* @__PURE__ */ React.createElement("span", { className: "kb-sheet-title" }, detail.type === "party" ? `\u7ACB\u66FF\u30FB${detail.key}${tkMonth === null ? "" : ` ${MONTH_LABELS[tkMonth]}`}` : `${detail.type === "group" ? detail.key : detail.key === incomeCat.id ? actualIncomeLabel : ((_a = dCats[0]) == null ? void 0 : _a.name) || ""}${dTag ? `\u30FB${dTag}` : ""}`, detail.type !== "party" && /* @__PURE__ */ React.createElement("span", { className: "kb-sheet-period" }, anaScope === "month" ? ` ${MONTH_LABELS[anaMonth]}` : dMonth !== null ? ` ${MONTH_LABELS[dMonth]}` : " \u5E74\u9593")), /* @__PURE__ */ React.createElement("button", { className: "kb-close", onClick: closeDetail, "aria-label": "\u9589\u3058\u308B" }, /* @__PURE__ */ React.createElement(X, { size: 19 }))), detail.type === "party" ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "kb-detail-total" }, /* @__PURE__ */ React.createElement("span", null, linkedParty(detail.key) ? `\u5408\u8A08 ${yen(dPartyItems.reduce((a, t) => a + t.amount, 0))}` : `\u672A\u7533\u8ACB ${yen(dPartyItems.filter((t) => !t.settled).reduce((a, t) => a + t.amount, 0))}`), /* @__PURE__ */ React.createElement("div", { className: "kb-sortwrap" }, /* @__PURE__ */ React.createElement("span", { className: "kb-detail-count" }, dPartyItems.length, "\u4EF6"), /* @__PURE__ */ React.createElement(SortButton, { asc: sortAsc, onToggle: () => setSortAsc((v) => !v) }))), /* @__PURE__ */ React.createElement("div", { className: "kb-card", style: { background: "#FAFAFB" } }, dPartyItems.map((t) => {
       const linked = linkedParty(t.party);
       return /* @__PURE__ */ React.createElement("div", { className: `kb-row ${!linked && t.settled ? "kb-settled" : ""}`, key: t.id, style: { cursor: "default" } }, /* @__PURE__ */ React.createElement("span", { className: "kb-detail-date" }, t.date ? `${Number(t.date.slice(5, 7))}/${Number(t.date.slice(8, 10))}` : "\u2014"), /* @__PURE__ */ React.createElement(RowMain, { x: t, kind: "settlement", noMethod: !uses.method, onClick: () => {
         leaveDetail();
@@ -2375,8 +2379,8 @@
       separateIncome && /* @__PURE__ */ React.createElement("option", { value: incomeCat.id }, "\u53CE\u5165"),
       groupOrder.filter((g) => budgetCats.some((c) => c.group === g)).map((g) => /* @__PURE__ */ React.createElement("optgroup", { key: g, label: g }, budgetCats.filter((c) => c.group === g).map((c) => /* @__PURE__ */ React.createElement("option", { key: c.id, value: c.id }, c.name))))
     )), /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("div", { className: "kb-seg" }, /* @__PURE__ */ React.createElement("button", { className: enType === "expense" ? "on" : "", onClick: () => {
-      var _a;
-      return separateIncome ? enType === "income" && pickEntryCat((_a = budgetCats[0]) == null ? void 0 : _a.id) : setEnType("expense");
+      var _a2;
+      return separateIncome ? enType === "income" && pickEntryCat((_a2 = budgetCats[0]) == null ? void 0 : _a2.id) : setEnType("expense");
     } }, "\u652F\u51FA"), /* @__PURE__ */ React.createElement("button", { className: enType === "income" ? "on" : "", onClick: () => separateIncome ? pickEntryCat(incomeCat.id) : setEnType("income") }, "\u53CE\u5165"))), /* @__PURE__ */ React.createElement("div", { className: "kb-field" }, /* @__PURE__ */ React.createElement("label", { className: "kb-label" }, "\u91D1\u984D\uFF08\u5186\uFF09"), /* @__PURE__ */ React.createElement(
       AmountField,
       {
